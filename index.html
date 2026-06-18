@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <title>LoveConnect Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html,
+        body {
+            height: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, .15);
+            border-radius: 4px;
+        }
+
+        :root {
+            --bg0: #0a0a0f;
+            --bg1: #111118;
+            --bg2: #1a1a24;
+            --bg3: #22222f;
+            --bg4: #2a2a3a;
+            --border: rgba(255, 255, 255, .07);
+            --border2: rgba(255, 255, 255, .12);
+            --text: #f0f0ff;
+            --text2: #9090aa;
+            --text3: #5a5a72;
+            --pink: #ec4899;
+            --pink-glow: rgba(236, 72, 153, .25);
+            --red: #ff3b3b;
+            --red-glow: rgba(255, 59, 59, .25);
+            --green: #22c55e;
+            --green-glow: rgba(34, 197, 94, .2);
+            --yellow: #f59e0b;
+            --yellow-glow: rgba(245, 158, 11, .2);
+            --blue: #3b82f6;
+            --blue-glow: rgba(59, 130, 246, .2);
+            --purple: #a855f7;
+            --purple-glow: rgba(168, 85, 247, .2);
+            --nav-h: 64px;
+            --sidebar-w: 248px;
+            --radius: 14px;
+            --shadow: 0 4px 24px rgba(0, 0, 0, .5);
+        }
+
+        body {
+            background: var(--bg0);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        #app-shell {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ── SIDEBAR ── */
+        #sidebar {
+            width: var(--sidebar-w);
+            flex-shrink: 0;
+            background: var(--bg1);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 300;
+            transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+            overflow-y: auto;
+        }
+        .sidebar-logo {
+            padding: 20px 18px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 24px var(--pink-glow);
+        }
+        .logo-mark svg {
+            width: 22px;
+            height: 22px;
+            fill: #fff;
+        }
+        .logo-text {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -.3px;
+            color: var(--text);
+        }
+        .logo-text span {
+            color: var(--pink);
+        }
+        .logo-badge {
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            color: var(--text3);
+            letter-spacing: .5px;
+            margin-top: 1px;
+        }
+
+        .nav-section {
+            padding: 14px 12px 6px;
+        }
+        .nav-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text3);
+            text-transform: uppercase;
+            padding: 0 8px;
+            margin-bottom: 6px;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all .15s;
+            margin-bottom: 1px;
+            position: relative;
+        }
+        .nav-item:hover {
+            background: var(--bg3);
+        }
+        .nav-item.active {
+            background: rgba(236, 72, 153, .12);
+            color: var(--pink);
+        }
+        .nav-item.active .nav-icon {
+            color: var(--pink);
+        }
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 20px;
+            background: var(--pink);
+            border-radius: 0 3px 3px 0;
+        }
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text2);
+            flex-shrink: 0;
+        }
+        .nav-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+        .nav-text {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text2);
+            white-space: nowrap;
+        }
+        .nav-item.active .nav-text {
+            color: var(--pink);
+            font-weight: 600;
+        }
+        .nav-badge {
+            margin-left: auto;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 6px;
+        }
+        .nav-badge.pink {
+            background: var(--pink);
+        }
+        .nav-badge.yellow {
+            background: var(--yellow);
+        }
+        .nav-badge.green {
+            background: var(--green);
+        }
+        .nav-badge.red {
+            background: var(--red);
+        }
+        .nav-badge.purple {
+            background: var(--purple);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 14px 14px;
+            border-top: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .version-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            color: var(--text3);
+            padding: 4px 8px;
+        }
+
+        /* ── MAIN ── */
+        #main {
+            flex: 1;
+            margin-left: var(--sidebar-w);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── TOPBAR ── */
+        #topbar {
+            height: var(--nav-h);
+            background: var(--bg1);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+        }
+        .topbar-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .topbar-sub {
+            font-size: 12px;
+            color: var(--text3);
+            font-weight: 400;
+        }
+        .tb-action {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all .15s;
+            position: relative;
+        }
+        .tb-action:hover {
+            background: var(--bg4);
+        }
+        .tb-action svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--text2);
+        }
+        .tb-dot {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--red);
+            border: 2px solid var(--bg1);
+        }
+        .tb-search {
+            flex: 1;
+            max-width: 280px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0 14px;
+            height: 36px;
+        }
+        .tb-search svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--text3);
+            flex-shrink: 0;
+        }
+        .tb-search input {
+            flex: 1;
+            background: none;
+            font-size: 13px;
+            color: var(--text);
+            font-family: inherit;
+            border: none;
+            outline: none;
+        }
+        .tb-search input::placeholder {
+            color: var(--text3);
+        }
+
+        /* ── PAGE CONTENT ── */
+        #page-content {
+            flex: 1;
+            padding: 22px 24px 40px;
+            overflow-y: auto;
+        }
+
+        /* ── STATS GRID ── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: var(--bg1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color .2s;
+        }
+        .stat-card:hover {
+            border-color: var(--border2);
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+        }
+        .stat-card.pink::before {
+            background: linear-gradient(90deg, var(--pink), transparent);
+        }
+        .stat-card.red::before {
+            background: linear-gradient(90deg, var(--red), transparent);
+        }
+        .stat-card.green::before {
+            background: linear-gradient(90deg, var(--green), transparent);
+        }
+        .stat-card.yellow::before {
+            background: linear-gradient(90deg, var(--yellow), transparent);
+        }
+        .stat-card.blue::before {
+            background: linear-gradient(90deg, var(--blue), transparent);
+        }
+        .stat-card.purple::before {
+            background: linear-gradient(90deg, var(--purple), transparent);
+        }
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        .stat-icon.pink {
+            background: var(--pink-glow);
+        }
+        .stat-icon.red {
+            background: var(--red-glow);
+        }
+        .stat-icon.green {
+            background: var(--green-glow);
+        }
+        .stat-icon.yellow {
+            background: var(--yellow-glow);
+        }
+        .stat-icon.blue {
+            background: var(--blue-glow);
+        }
+        .stat-icon.purple {
+            background: var(--purple-glow);
+        }
+        .stat-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+        .stat-icon.pink svg {
+            fill: var(--pink);
+        }
+        .stat-icon.red svg {
+            fill: var(--red);
+        }
+        .stat-icon.green svg {
+            fill: var(--green);
+        }
+        .stat-icon.yellow svg {
+            fill: var(--yellow);
+        }
+        .stat-icon.blue svg {
+            fill: var(--blue);
+        }
+        .stat-icon.purple svg {
+            fill: var(--purple);
+        }
+        .stat-val {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1;
+            margin-bottom: 4px;
+            font-family: 'Space Mono', monospace;
+        }
+        .stat-lbl {
+            font-size: 12px;
+            color: var(--text3);
+            font-weight: 500;
+        }
+        .stat-change {
+            font-size: 11px;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .stat-change.up {
+            color: var(--green);
+        }
+        .stat-change.down {
+            color: var(--red);
+        }
+        .stat-change svg {
+            width: 12px;
+            height: 12px;
+            fill: currentColor;
+        }
+
+        /* ── SECTION ── */
+        .section {
+            margin-bottom: 24px;
+        }
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .section-action {
+            font-size: 12px;
+            color: var(--blue);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .section-action:hover {
+            text-decoration: underline;
+        }
+
+        /* ── TAB BAR ── */
+        .tab-bar {
+            display: flex;
+            gap: 4px;
+            background: var(--bg2);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 8px 10px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all .2s;
+            color: var(--text3);
+            min-width: 60px;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+        .tab-btn.active {
+            background: var(--bg4);
+            color: var(--text);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+        }
+        .tab-btn:hover:not(.active) {
+            color: var(--text2);
+        }
+
+        /* ── TABLE ── */
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--bg1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 600px;
+        }
+        th {
+            text-align: left;
+            padding: 12px 14px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: var(--text3);
+            border-bottom: 1px solid var(--border);
+            background: var(--bg2);
+        }
+        td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text2);
+            vertical-align: middle;
+        }
+        tr:hover td {
+            background: var(--bg2);
+        }
+        .table-actions {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .table-actions button {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--bg3);
+            color: var(--text2);
+            transition: all .15s;
+            font-family: inherit;
+        }
+        .table-actions button:hover {
+            background: var(--bg4);
+        }
+        .table-actions .btn-approve {
+            background: rgba(34, 197, 94, .12);
+            color: var(--green);
+            border-color: rgba(34, 197, 94, .25);
+        }
+        .table-actions .btn-approve:hover {
+            background: rgba(34, 197, 94, .2);
+        }
+        .table-actions .btn-reject {
+            background: rgba(255, 59, 59, .1);
+            color: var(--red);
+            border-color: rgba(255, 59, 59, .2);
+        }
+        .table-actions .btn-reject:hover {
+            background: rgba(255, 59, 59, .18);
+        }
+        .table-actions .btn-view {
+            background: var(--bg3);
+            color: var(--text2);
+            border-color: var(--border);
+        }
+        .table-actions .btn-view:hover {
+            background: var(--bg4);
+        }
+        .table-actions .btn-delete {
+            background: rgba(255, 59, 59, .08);
+            color: var(--red);
+            border-color: rgba(255, 59, 59, .15);
+        }
+        .table-actions .btn-delete:hover {
+            background: rgba(255, 59, 59, .15);
+        }
+        .status-pill {
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+            display: inline-block;
+        }
+        .pill-pending {
+            background: rgba(245, 158, 11, .15);
+            color: var(--yellow);
+            border: 1px solid rgba(245, 158, 11, .3);
+        }
+        .pill-approved {
+            background: rgba(34, 197, 94, .12);
+            color: var(--green);
+            border: 1px solid rgba(34, 197, 94, .25);
+        }
+        .pill-rejected {
+            background: rgba(255, 59, 59, .12);
+            color: var(--red);
+            border: 1px solid rgba(255, 59, 59, .25);
+        }
+        .pill-active {
+            background: rgba(34, 197, 94, .12);
+            color: var(--green);
+            border: 1px solid rgba(34, 197, 94, .25);
+        }
+        .pill-inactive {
+            background: rgba(255, 59, 59, .08);
+            color: var(--text3);
+            border: 1px solid var(--border);
+        }
+        .pill-suspended {
+            background: rgba(245, 158, 11, .15);
+            color: var(--yellow);
+            border: 1px solid rgba(245, 158, 11, .3);
+        }
+        .pill-banned {
+            background: rgba(255, 59, 59, .15);
+            color: var(--red);
+            border: 1px solid rgba(255, 59, 59, .25);
+        }
+
+        /* ── USER CARD ── */
+        .user-avatar-sm {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        /* ── EMPTY ── */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+            gap: 8px;
+        }
+        .empty-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+        .empty-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--text3);
+        }
+        .empty-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text2);
+        }
+        .empty-sub {
+            font-size: 13px;
+            color: var(--text3);
+        }
+
+        /* ── TOAST ── */
+        #toast-wrap {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+            pointer-events: none;
+        }
+        .toast {
+            background: var(--bg3);
+            border: 1px solid var(--border2);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 11px 18px;
+            border-radius: 12px;
+            backdrop-filter: blur(8px);
+            animation: toastIn .3s cubic-bezier(.34, 1.56, .64, 1);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            max-width: 320px;
+        }
+        .toast svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+        .toast.success {
+            color: var(--green);
+        }
+        .toast.error {
+            color: var(--red);
+        }
+        .toast.warning {
+            color: var(--yellow);
+        }
+        .toast.info {
+            color: var(--blue);
+        }
+        @keyframes toastIn {
+            from {
+                transform: translateX(20px) scale(.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+        }
+        @keyframes toastOut {
+            to {
+                transform: translateX(20px) scale(.9);
+                opacity: 0;
+            }
+        }
+        .toast.out {
+            animation: toastOut .25s ease forwards;
+        }
+
+        /* ── OVERLAY ── */
+        #sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+            z-index: 250;
+            backdrop-filter: blur(2px);
+        }
+
+        /* ── MODAL ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .7);
+            z-index: 500;
+            display: none;
+            align-items: flex-end;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal {
+            background: var(--bg1);
+            border: 1px solid var(--border);
+            border-radius: 20px 20px 0 0;
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            animation: modalUp .3s cubic-bezier(.4, 0, .2, 1);
+        }
+        @keyframes modalUp {
+            from {
+                transform: translateY(100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+        .modal-handle {
+            width: 36px;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--bg4);
+            margin: 0 auto 18px;
+        }
+        .modal-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+
+        /* ── FORM ── */
+        .form-row {
+            margin-bottom: 14px;
+        }
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text3);
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .form-inp,
+        .form-ta,
+        .form-sel {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--bg2);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 13px;
+            color: var(--text);
+            font-family: inherit;
+            transition: border-color .2s;
+        }
+        .form-inp:focus,
+        .form-ta:focus,
+        .form-sel:focus {
+            outline: none;
+            border-color: var(--pink);
+        }
+        .form-inp::placeholder,
+        .form-ta::placeholder {
+            color: var(--text3);
+        }
+        .form-ta {
+            resize: vertical;
+            min-height: 70px;
+        }
+        .form-sel {
+            -webkit-appearance: none;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='%235a5a72'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 36px;
+        }
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            background: var(--pink);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all .2s;
+            box-shadow: 0 4px 20px var(--pink-glow);
+            margin-top: 4px;
+            border: none;
+            font-family: inherit;
+        }
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 28px var(--pink-glow);
+        }
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        .submit-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: #fff;
+        }
+        .submit-btn:disabled {
+            opacity: .5;
+            pointer-events: none;
+            transform: none;
+        }
+        .submit-btn.secondary {
+            background: var(--bg3);
+            box-shadow: none;
+            color: var(--text2);
+        }
+        .submit-btn.secondary:hover {
+            background: var(--bg4);
+            box-shadow: none;
+        }
+        .submit-btn.green {
+            background: var(--green);
+            box-shadow: 0 4px 20px var(--green-glow);
+        }
+        .submit-btn.green:hover {
+            box-shadow: 0 6px 28px var(--green-glow);
+        }
+        .submit-btn.red {
+            background: var(--red);
+            box-shadow: 0 4px 20px var(--red-glow);
+        }
+        .submit-btn.red:hover {
+            box-shadow: 0 6px 28px var(--red-glow);
+        }
+
+        /* ── CHART (simple) ── */
+        .mini-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 32px;
+            margin-top: 8px;
+        }
+        .mini-bar {
+            flex: 1;
+            border-radius: 2px 2px 0 0;
+            min-height: 3px;
+            transition: height .3s;
+        }
+        .mini-bar.pink {
+            background: linear-gradient(to top, var(--pink), rgba(236, 72, 153, .3));
+        }
+        .mini-bar.green {
+            background: linear-gradient(to top, var(--green), rgba(34, 197, 94, .3));
+        }
+        .mini-bar.blue {
+            background: linear-gradient(to top, var(--blue), rgba(59, 130, 246, .3));
+        }
+        .mini-bar.yellow {
+            background: linear-gradient(to top, var(--yellow), rgba(245, 158, 11, .3));
+        }
+        .mini-bar.red {
+            background: linear-gradient(to top, var(--red), rgba(255, 59, 59, .3));
+        }
+        .mini-bar.purple {
+            background: linear-gradient(to top, var(--purple), rgba(168, 85, 247, .3));
+        }
+
+        /* ── CHART CARD ── */
+        .chart-card {
+            background: var(--bg1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+        }
+        .chart-card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text2);
+            margin-bottom: 12px;
+        }
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            height: 120px;
+            padding-top: 10px;
+        }
+        .chart-bar-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .chart-bar {
+            width: 100%;
+            max-width: 32px;
+            border-radius: 4px 4px 0 0;
+            min-height: 4px;
+            transition: height .4s ease;
+        }
+        .chart-bar.pink {
+            background: linear-gradient(to top, var(--pink), rgba(236, 72, 153, .5));
+        }
+        .chart-bar.blue {
+            background: linear-gradient(to top, var(--blue), rgba(59, 130, 246, .5));
+        }
+        .chart-bar.green {
+            background: linear-gradient(to top, var(--green), rgba(34, 197, 94, .5));
+        }
+        .chart-bar.yellow {
+            background: linear-gradient(to top, var(--yellow), rgba(245, 158, 11, .5));
+        }
+        .chart-bar.purple {
+            background: linear-gradient(to top, var(--purple), rgba(168, 85, 247, .5));
+        }
+        .chart-label {
+            font-size: 10px;
+            color: var(--text3);
+            font-weight: 500;
+        }
+
+        /* ── SETTINGS ITEM ── */
+        .settings-section {
+            background: var(--bg1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .settings-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background .15s;
+        }
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+        .settings-item:hover {
+            background: var(--bg2);
+        }
+        .settings-item-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .settings-item-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+        .settings-item-text {
+            flex: 1;
+        }
+        .settings-item-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+        }
+        .settings-item-sub {
+            font-size: 12px;
+            color: var(--text3);
+            margin-top: 2px;
+        }
+        .toggle {
+            width: 42px;
+            height: 22px;
+            border-radius: 12px;
+            background: var(--bg4);
+            position: relative;
+            cursor: pointer;
+            transition: background .2s;
+            flex-shrink: 0;
+            border: 1px solid var(--border2);
+        }
+        .toggle.on {
+            background: var(--pink);
+        }
+        .toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #fff;
+            transition: transform .2s;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
+        }
+        .toggle.on::after {
+            transform: translateX(20px);
+        }
+
+        /* ── PULSE ── */
+        .pulse-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            margin-right: 6px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, .4);
+            }
+            50% {
+                box-shadow: 0 0 0 5px rgba(34, 197, 94, 0);
+            }
+        }
+
+        /* ── MOBILE ── */
+        .menu-btn {
+            display: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .menu-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--text2);
+        }
+
+        @media(max-width:768px) {
+            .menu-btn {
+                display: flex;
+            }
+            #sidebar {
+                transform: translateX(-100%);
+            }
+            #sidebar.open {
+                transform: translateX(0);
+                box-shadow: 20px 0 60px rgba(0, 0, 0, .5);
+            }
+            #sidebar-overlay {
+                display: block;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity .3s;
+            }
+            #sidebar-overlay.show {
+                opacity: 1;
+                pointer-events: all;
+            }
+            #main {
+                margin-left: 0;
+            }
+            #topbar {
+                padding: 0 14px;
+                gap: 8px;
+            }
+            .tb-search {
+                display: none;
+            }
+            #page-content {
+                padding: 14px 14px 30px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .stat-card {
+                padding: 12px 14px;
+            }
+            .stat-val {
+                font-size: 20px;
+            }
+            #toast-wrap {
+                bottom: 16px;
+                right: 16px;
+                left: 16px;
+                align-items: center;
+            }
+            .toast {
+                width: 100%;
+                max-width: none;
+            }
+            .form-row-2,
+            .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+            .topbar-title {
+                font-size: 15px;
+            }
+            .topbar-sub {
+                font-size: 11px;
+            }
+            .modal {
+                max-width: 100%;
+                margin: 0;
+                border-radius: 20px 20px 0 0;
+            }
+            .table-wrap {
+                font-size: 12px;
+            }
+            th,
+            td {
+                padding: 8px 10px;
+            }
+        }
+
+        @media(max-width:480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .stat-card {
+                padding: 10px 12px;
+            }
+            .stat-val {
+                font-size: 18px;
+            }
+            .stat-lbl {
+                font-size: 10px;
+            }
+            .stat-icon {
+                width: 28px;
+                height: 28px;
+                margin-bottom: 8px;
+            }
+            .stat-icon svg {
+                width: 14px;
+                height: 14px;
+            }
+            #page-content {
+                padding: 10px 10px 24px;
+            }
+        }
+
+        /* ── LOGIN OVERLAY ── */
+        #login-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg0);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        #login-overlay.hidden {
+            display: none;
+        }
+        .login-box {
+            background: var(--bg1);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px 32px;
+            max-width: 400px;
+            width: 100%;
+        }
+        .login-box .logo-mark {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            margin: 0 auto 16px;
+        }
+        .login-box .logo-mark svg {
+            width: 28px;
+            height: 28px;
+        }
+        .login-box h2 {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .login-box p {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text3);
+            margin-bottom: 20px;
+        }
+        .login-box .form-row {
+            margin-bottom: 14px;
+        }
+        .login-box .form-inp {
+            padding: 12px 14px;
+            font-size: 14px;
+        }
+        .login-box .submit-btn {
+            margin-top: 6px;
+        }
+        .login-extra {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text3);
+        }
+        .login-extra a {
+            color: var(--pink);
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .login-extra a:hover {
+            text-decoration: underline;
+        }
+        .google-btn {
+            width: 100%;
+            padding: 11px;
+            border-radius: 10px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: inherit;
+            transition: background .15s;
+            margin-top: 10px;
+        }
+        .google-btn:hover {
+            background: var(--bg3);
+        }
+        .google-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text3);
+            font-size: 12px;
+            margin: 12px 0;
+        }
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* ── BADGE ── */
+        .badge-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 18px;
+            height: 18px;
+            background: var(--pink);
+            border-radius: 9px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #fff;
+            padding: 0 5px;
+        }
+
+        /* ── ACTIVITY ITEM ── */
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        .activity-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .activity-dot svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+        .activity-dot.green {
+            background: var(--green-glow);
+            color: var(--green);
+        }
+        .activity-dot.red {
+            background: var(--red-glow);
+            color: var(--red);
+        }
+        .activity-dot.blue {
+            background: var(--blue-glow);
+            color: var(--blue);
+        }
+        .activity-dot.yellow {
+            background: var(--yellow-glow);
+            color: var(--yellow);
+        }
+        .activity-dot.pink {
+            background: var(--pink-glow);
+            color: var(--pink);
+        }
+        .activity-dot.purple {
+            background: var(--purple-glow);
+            color: var(--purple);
+        }
+        .activity-info {
+            flex: 1;
+        }
+        .activity-text {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.45;
+        }
+        .activity-time {
+            font-size: 11px;
+            color: var(--text3);
+            margin-top: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── LOGIN OVERLAY ─── -->
+    <div id="login-overlay">
+        <div class="login-box">
+            <div class="logo-mark" style="background:var(--pink);box-shadow:0 0 30px var(--pink-glow);">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <h2>LoveConnect Admin</h2>
+            <p>সুরক্ষিত এডমিন প্যানেলে স্বাগতম</p>
+            <div class="form-row">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-inp" id="login-email" placeholder="admin@loveconnect.com" value="admin@loveconnect.com" />
+            </div>
+            <div class="form-row">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-inp" id="login-pass" placeholder="••••••••" value="admin123" />
+            </div>
+            <button class="submit-btn" onclick="doLogin()">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                সাইন ইন করুন
+            </button>
+            <div class="login-divider">অথবা</div>
+            <button class="google-btn" onclick="doGoogleLogin()">
+                <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
+                Google দিয়ে সাইন ইন
+            </button>
+            <div class="login-extra">
+                <span>🔒 SSL Encrypted</span>
+                <a onclick="toast('🔑 Forgot password? Contact super admin.','warning')">পাসওয়ার্ড ভুলে গেছেন?</a>
+            </div>
+            <div style="margin-top:14px;font-size:11px;color:var(--text3);text-align:center;border-top:1px solid var(--border);padding-top:14px;">
+                Demo: admin@loveconnect.com / admin123
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── SIDEBAR OVERLAY ─── -->
+    <div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- ─── SIDEBAR ─── -->
+    <div id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-mark">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <div>
+                <div class="logo-text"><span>Love</span>Connect</div>
+                <div class="logo-badge">ADMIN v3.0</div>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-label">Main</div>
+            <div class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg></div>
+                <div class="nav-text">Dashboard</div>
+            </div>
+            <div class="nav-item" data-page="users" onclick="showPage('users')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+                <div class="nav-text">Users</div>
+                <div class="nav-badge pink" id="user-count-badge">0</div>
+            </div>
+            <div class="nav-item" data-page="verification" onclick="showPage('verification')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div>
+                <div class="nav-text">Verification</div>
+                <div class="nav-badge yellow" id="verif-count-badge">0</div>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-label">Content</div>
+            <div class="nav-item" data-page="posts" onclick="showPage('posts')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 10H7v-2h5v2zm5-4H7V7h10v2z"/></svg></div>
+                <div class="nav-text">Posts</div>
+                <div class="nav-badge red" id="reported-posts-badge">0</div>
+            </div>
+            <div class="nav-item" data-page="chat" onclick="showPage('chat')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg></div>
+                <div class="nav-text">Chat Moderation</div>
+                <div class="nav-badge purple" id="chat-report-badge">0</div>
+            </div>
+            <div class="nav-item" data-page="reports" onclick="showPage('reports')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1zm1 15h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg></div>
+                <div class="nav-text">Reports Center</div>
+                <div class="nav-badge red" id="reports-total-badge">0</div>
+            </div>
+            <div class="nav-item" data-page="moderation" onclick="showPage('moderation')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div>
+                <div class="nav-text">AI Moderation</div>
+                <div class="nav-badge yellow" id="mod-queue-badge">0</div>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-label">Engagement</div>
+            <div class="nav-item" data-page="matches" onclick="showPage('matches')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="nav-text">Matches</div>
+                <div class="nav-badge green" id="match-count-badge">0</div>
+            </div>
+            <div class="nav-item" data-page="notifications" onclick="showPage('notifications')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
+                <div class="nav-text">Notifications</div>
+            </div>
+            <div class="nav-item" data-page="ads" onclick="showPage('ads')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM9 11h4v4h2v-4h4V9h-4V5h-2v4H9v2z"/></svg></div>
+                <div class="nav-text">Advertisements</div>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-label">Finance</div>
+            <div class="nav-item" data-page="subscriptions" onclick="showPage('subscriptions')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4-2h2v12h-2z"/></svg></div>
+                <div class="nav-text">Subscriptions</div>
+            </div>
+            <div class="nav-item" data-page="payments" onclick="showPage('payments')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></div>
+                <div class="nav-text">Payments</div>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-label">System</div>
+            <div class="nav-item" data-page="analytics" onclick="showPage('analytics')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg></div>
+                <div class="nav-text">Analytics</div>
+            </div>
+            <div class="nav-item" data-page="security" onclick="showPage('security')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div>
+                <div class="nav-text">Security</div>
+            </div>
+            <div class="nav-item" data-page="support" onclick="showPage('support')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg></div>
+                <div class="nav-text">Support Tickets</div>
+                <div class="nav-badge yellow" id="ticket-badge">0</div>
+            </div>
+            <div class="nav-item" data-page="email" onclick="showPage('email')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+                <div class="nav-text">Email Templates</div>
+            </div>
+            <div class="nav-item" data-page="database" onclick="showPage('database')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 4.69 5 8c0 1.32.58 2.52 1.5 3.51C5.58 12.48 5 13.68 5 15c0 3.31 3.13 6 7 6s7-2.69 7-6c0-1.32-.58-2.52-1.5-3.51C18.42 10.52 19 9.32 19 8c0-3.31-3.13-6-7-6zm0 18c-2.76 0-5-1.79-5-4 0-1.32.58-2.52 1.5-3.51C9.58 12.48 10 11.32 10 10v-1c1.06.64 2.94.64 4 0v1c0 1.32.42 2.48 1.5 3.49C18.42 13.48 19 14.68 19 16c0 2.21-2.24 4-5 4z"/></svg></div>
+                <div class="nav-text">Database</div>
+            </div>
+            <div class="nav-item" data-page="roles" onclick="showPage('roles')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1zm0 18c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7zm1-10h-2v4h2V9zm0 6h-2v2h2v-2z"/></svg></div>
+                <div class="nav-text">Role Management</div>
+            </div>
+            <div class="nav-item" data-page="settings" onclick="showPage('settings')">
+                <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></div>
+                <div class="nav-text">Settings</div>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="version-tag"><span class="pulse-dot"></span>Live · Firebase Connected</div>
+            <div style="margin-top:6px;display:flex;gap:8px;">
+                <span class="version-tag" style="cursor:pointer" onclick="doLogout()">🚪 Logout</span>
+                <span class="version-tag" style="cursor:pointer" onclick="openAppLink()">🔗 User App</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── MAIN ─── -->
+    <div id="main">
+        <div id="topbar">
+            <button class="menu-btn" onclick="toggleSidebar()">
+                <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+            </button>
+            <div class="topbar-title" id="page-title">Dashboard <span class="topbar-sub">Overview</span></div>
+            <div class="tb-search">
+                <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <input type="text" placeholder="Search users, posts, reports…" oninput="globalSearch(this.value)" />
+            </div>
+            <div class="tb-action" onclick="refreshAll()" title="Refresh">
+                <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            </div>
+            <div class="tb-action" onclick="toggleTheme()" title="Toggle theme">
+                <svg id="theme-icon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7z"/></svg>
+            </div>
+            <div class="tb-action" onclick="openAppLink()" title="Open user app" style="background:rgba(236,72,153,.12);border-color:rgba(236,72,153,.3);">
+                <svg viewBox="0 0 24 24" style="fill:var(--pink)"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+            </div>
+        </div>
+
+        <div id="page-content"></div>
+    </div>
+
+    <!-- ─── MODAL ─── -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()" id="modal-body">
+            <div class="modal-handle"></div>
+        </div>
+    </div>
+
+    <!-- ─── TOAST ─── -->
+    <div id="toast-wrap"></div>
+
+    <!-- ─── SCRIPTS ─── -->
+    <script>
+        // ─── STATE ───
+        var allUsers = [];
+        var allPosts = [];
+        var allReports = [];
+        var allMatches = [];
+        var allTickets = [];
+        var allChatReports = [];
+        var allVerifications = [];
+        var allModQueue = [];
+        var allTransactions = [];
+        var subscriptions = [];
+        var activities = [];
+        var isLoggedIn = false;
+        var pageNow = 'dashboard';
+
+        // ─── COLORS ───
+        var AVA_COLORS = ['#ec4899', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#ef4444', '#14b8a6', '#f97316', '#8b5cf6',
+            '#06b6d4'
+        ];
+
+        function avaColor(s) {
+            if (!s) return AVA_COLORS[0];
+            var c = 0;
+            for (var i = 0; i < s.length; i++) c += s.charCodeAt(i);
+            return AVA_COLORS[c % AVA_COLORS.length];
+        }
+
+        // ─── LOGIN ───
+        function doLogin() {
+            var email = document.getElementById('login-email').value.trim();
+            var pass = document.getElementById('login-pass').value.trim();
+            if (email === 'admin@loveconnect.com' && pass === 'admin123') {
+                isLoggedIn = true;
+                document.getElementById('login-overlay').classList.add('hidden');
+                toast('✅ স্বাগতম, Admin!', 'success');
+                activities.unshift({ type: 'login', text: 'Admin logged in from ' + (navigator.platform || 'Unknown'),
+                    at: new Date().toISOString() });
+                loadSampleData();
+                showPage('dashboard');
+            } else {
+                toast('❌ ভুল Email বা Password', 'error');
+            }
+        }
+
+        function doGoogleLogin() {
+            toast('🔑 Google Login — Demo mode', 'info');
+            doLogin();
+        }
+
+        function doLogout() {
+            isLoggedIn = false;
+            document.getElementById('login-overlay').classList.remove('hidden');
+            toast('👋 Logout successful', 'info');
+        }
+
+        // ─── LOAD SAMPLE DATA ───
+        function loadSampleData() {
+            // Users
+            allUsers = [
+                { id: 'u1', name: 'Rahima Akter', age: 24, gender: 'Female', email: 'rahima@example.com', joined: '2026-01-15',
+                    status: 'active', verified: true, city: 'Dhaka' },
+                { id: 'u2', name: 'Kamal Hossain', age: 28, gender: 'Male', email: 'kamal@example.com', joined: '2026-02-03',
+                    status: 'active', verified: false, city: 'Chittagong' },
+                { id: 'u3', name: 'Sadia Khan', age: 22, gender: 'Female', email: 'sadia@example.com', joined: '2026-01-28',
+                    status: 'suspended', verified: true, city: 'Dhaka' },
+                { id: 'u4', name: 'Rafiq Ahmed', age: 31, gender: 'Male', email: 'rafiq@example.com', joined: '2026-02-10',
+                    status: 'active', verified: false, city: 'Sylhet' },
+                { id: 'u5', name: 'Nadia Sultana', age: 26, gender: 'Female', email: 'nadia@example.com', joined: '2026-02-14',
+                    status: 'active', verified: true, city: 'Dhaka' },
+                { id: 'u6', name: 'Shakib Al Hasan', age: 29, gender: 'Male', email: 'shakib@example.com', joined: '2026-01-05',
+                    status: 'banned', verified: false, city: 'Khulna' },
+                { id: 'u7', name: 'Taslima Begum', age: 23, gender: 'Female', email: 'taslima@example.com', joined: '2026-02-20',
+                    status: 'active', verified: true, city: 'Dhaka' },
+                { id: 'u8', name: 'Jamil Hossain', age: 27, gender: 'Male', email: 'jamil@example.com', joined: '2026-01-12',
+                    status: 'active', verified: false, city: 'Rajshahi' },
+            ];
+
+            // Verifications
+            allVerifications = [
+                { id: 'v1', userId: 'u1', type: 'NID', status: 'approved', submitted: '2026-01-20' },
+                { id: 'v2', userId: 'u4', type: 'Passport', status: 'pending', submitted: '2026-02-18' },
+                { id: 'v3', userId: 'u7', type: 'NID', status: 'pending', submitted: '2026-02-19' },
+                { id: 'v4', userId: 'u3', type: 'NID', status: 'approved', submitted: '2026-01-30' },
+                { id: 'v5', userId: 'u5', type: 'Passport', status: 'rejected', submitted: '2026-02-10' },
+            ];
+
+            // Posts
+            allPosts = [
+                { id: 'p1', userId: 'u1', type: 'text', content: 'আমি নতুন বন্ধু খুঁজছি 💕', likes: 45, comments: 12,
+                    reported: false, createdAt: '2026-02-19T10:00:00Z' },
+                { id: 'p2', userId: 'u2', type: 'image', content: 'ছবি: সূর্যাস্ত 🌅', likes: 78, comments: 23,
+                    reported: false, createdAt: '2026-02-18T14:30:00Z' },
+                { id: 'p3', userId: 'u5', type: 'text', content: 'কেউ কি চ্যাট করতে চান?', likes: 23, comments: 8,
+                    reported: true, createdAt: '2026-02-17T09:15:00Z' },
+                { id: 'p4', userId: 'u8', type: 'image', content: 'ছবি: বন্ধুদের সাথে 💫', likes: 112, comments: 34,
+                    reported: false, createdAt: '2026-02-16T18:45:00Z' },
+                { id: 'p5', userId: 'u3', type: 'text', content: 'সাবধান! স্ক্যাম লিংক 👇', likes: 5, comments: 2,
+                    reported: true, createdAt: '2026-02-15T12:20:00Z' },
+            ];
+
+            // Reports
+            allReports = [
+                { id: 'r1', reporterId: 'u4', reportedId: 'u3', type: 'Harassment', reason: 'অশ্লীল মেসেজ পাঠিয়েছে',
+                    status: 'pending', createdAt: '2026-02-19' },
+                { id: 'r2', reporterId: 'u1', reportedId: 'u6', type: 'Fake Profile', reason: 'ছবি ও নাম মিথ্যা',
+                    status: 'approved', createdAt: '2026-02-17' },
+                { id: 'r3', reporterId: 'u7', reportedId: 'u2', type: 'Spam', reason: 'বারবার স্প্যাম লিংক শেয়ার করছে',
+                    status: 'pending', createdAt: '2026-02-18' },
+                { id: 'r4', reporterId: 'u5', reportedId: 'u8', type: 'Inappropriate Content', reason: 'অশালীন পোস্ট',
+                    status: 'rejected', createdAt: '2026-02-16' },
+            ];
+
+            // Matches
+            allMatches = [
+                { id: 'm1', user1: 'u1', user2: 'u5', matchedAt: '2026-02-15', status: 'active' },
+                { id: 'm2', user1: 'u2', user2: 'u7', matchedAt: '2026-02-14', status: 'active' },
+                { id: 'm3', user1: 'u4', user2: 'u8', matchedAt: '2026-02-12', status: 'active' },
+                { id: 'm4', user1: 'u3', user2: 'u6', matchedAt: '2026-02-10', status: 'removed' },
+            ];
+
+            // Tickets
+            allTickets = [
+                { id: 't1', userId: 'u2', category: 'Account Issues', subject: 'লগইন করতে পারছি না',
+                    status: 'open', createdAt: '2026-02-19' },
+                { id: 't2', userId: 'u7', category: 'Payment Issues', subject: 'প্রিমিয়াম পেমেন্ট হয়নি',
+                    status: 'in-progress', createdAt: '2026-02-18' },
+                { id: 't3', userId: 'u4', category: 'Report Problems', subject: 'রিপোর্ট করার পর কিছু হয়নি',
+                    status: 'closed', createdAt: '2026-02-15' },
+            ];
+
+            // Chat Reports
+            allChatReports = [
+                { id: 'c1', from: 'u3', to: 'u1', type: 'Abuse', content: 'অশ্লীল ভাষা ব্যবহার', status: 'pending',
+                    createdAt: '2026-02-19' },
+                { id: 'c2', from: 'u6', to: 'u4', type: 'Spam', content: 'বারবার লিংক পাঠাচ্ছে', status: 'approved',
+                    createdAt: '2026-02-17' },
+            ];
+
+            // Mod Queue
+            allModQueue = [
+                { id: 'mq1', type: 'post', refId: 'p3', reason: 'Spam', status: 'pending', detected: 'AI Scanner',
+                    createdAt: '2026-02-19' },
+                { id: 'mq2', type: 'user', refId: 'u8', reason: 'Hate Speech', status: 'pending', detected: 'AI Scanner',
+                    createdAt: '2026-02-18' },
+                { id: 'mq3', type: 'post', refId: 'p5', reason: 'Scam Link', status: 'approved', detected: 'AI Scanner',
+                    createdAt: '2026-02-17' },
+            ];
+
+            // Transactions
+            allTransactions = [
+                { id: 'tx1', userId: 'u5', amount: 499, method: 'bKash', date: '2026-02-19', plan: 'Monthly' },
+                { id: 'tx2', userId: 'u7', amount: 1299, method: 'Nagad', date: '2026-02-17', plan: 'Quarterly' },
+                { id: 'tx3', userId: 'u2', amount: 49, method: 'Rocket', date: '2026-02-15', plan: 'Monthly' },
+                { id: 'tx4', userId: 'u4', amount: 3999, method: 'Visa', date: '2026-02-12', plan: 'Yearly' },
+            ];
+
+            // Subscriptions
+            subscriptions = [
+                { id: 's1', userId: 'u5', plan: 'Monthly', start: '2026-02-01', end: '2026-03-01', status: 'active' },
+                { id: 's2', userId: 'u7', plan: 'Quarterly', start: '2026-02-15', end: '2026-05-15', status: 'active' },
+                { id: 's3', userId: 'u2', plan: 'Monthly', start: '2026-01-20', end: '2026-02-20', status: 'expired' },
+                { id: 's4', userId: 'u4', plan: 'Yearly', start: '2026-02-10', end: '2027-02-10', status: 'active' },
+            ];
+
+            // Activities
+            activities = [
+                { type: 'login', text: 'Admin logged in', at: new Date().toISOString() },
+                { type: 'user', text: 'নতুন ব্যবহারকারী সাইন আপ করেছেন: rahima@example.com',
+                at: new Date(Date.now() - 3600000).toISOString() },
+                { type: 'post', text: 'নতুন পোস্ট: "আমি নতুন বন্ধু খুঁজছি 💕"', at: new Date(Date.now() - 7200000)
+                    .toISOString() },
+                { type: 'match', text: 'Rahima & Nadia ম্যাচ হয়েছে! ❤️', at: new Date(Date.now() - 10800000)
+                    .toISOString() },
+                { type: 'report', text: 'নতুন রিপোর্ট: Harassment - Kamal Hossain', at: new Date(Date.now() -
+                        14400000).toISOString() },
+            ];
+
+            updateBadges();
+        }
+
+        function updateBadges() {
+            document.getElementById('user-count-badge').textContent = allUsers.length;
+            document.getElementById('verif-count-badge').textContent = allVerifications.filter(v => v.status === 'pending')
+                .length;
+            document.getElementById('reported-posts-badge').textContent = allPosts.filter(p => p.reported).length;
+            document.getElementById('chat-report-badge').textContent = allChatReports.filter(c => c.status === 'pending')
+                .length;
+            document.getElementById('reports-total-badge').textContent = allReports.filter(r => r.status === 'pending')
+                .length;
+            document.getElementById('mod-queue-badge').textContent = allModQueue.filter(m => m.status === 'pending')
+                .length;
+            document.getElementById('match-count-badge').textContent = allMatches.filter(m => m.status === 'active')
+                .length;
+            document.getElementById('ticket-badge').textContent = allTickets.filter(t => t.status === 'open' || t
+                .status === 'in-progress').length;
+        }
+
+        // ─── PAGES ───
+        function showPage(page) {
+            if (!isLoggedIn) return;
+            pageNow = page;
+            document.querySelectorAll('.nav-item').forEach(function(el) { el.classList.remove('active'); });
+            var navEl = document.querySelector('.nav-item[data-page="' + page + '"]');
+            if (navEl) navEl.classList.add('active');
+
+            var titles = {
+                dashboard: ['Dashboard', 'Overview'],
+                users: ['Users', 'Manage Accounts'],
+                verification: ['Verification', 'Identity Review'],
+                posts: ['Posts', 'Content Management'],
+                chat: ['Chat Moderation', 'Monitor Conversations'],
+                reports: ['Reports Center', 'User Reports'],
+                moderation: ['AI Moderation', 'Content Scanner'],
+                matches: ['Matches', 'Match Management'],
+                notifications: ['Notifications', 'Send & Manage'],
+                ads: ['Advertisements', 'Promote'],
+                subscriptions: ['Subscriptions', 'Premium Plans'],
+                payments: ['Payments', 'Transaction History'],
+                analytics: ['Analytics', 'Data Insights'],
+                security: ['Security Center', 'Protection'],
+                support: ['Support Tickets', 'User Help'],
+                email: ['Email Templates', 'Automated Emails'],
+                database: ['Database', 'Backup & Restore'],
+                roles: ['Role Management', 'Permissions'],
+                settings: ['Settings', 'Configuration']
+            };
+            var t = titles[page] || ['Page', ''];
+            document.getElementById('page-title').innerHTML = t[0] + ' <span class="topbar-sub">' + t[1] + '</span>';
+
+            var renderFn = {
+                dashboard: renderDashboard,
+                users: renderUsers,
+                verification: renderVerification,
+                posts: renderPosts,
+                chat: renderChat,
+                reports: renderReports,
+                moderation: renderModeration,
+                matches: renderMatches,
+                notifications: renderNotifications,
+                ads: renderAds,
+                subscriptions: renderSubscriptions,
+                payments: renderPayments,
+                analytics: renderAnalytics,
+                security: renderSecurity,
+                support: renderSupport,
+                email: renderEmail,
+                database: renderDatabase,
+                roles: renderRoles,
+                settings: renderSettings
+            };
+
+            if (renderFn[page]) renderFn[page]();
+            else document.getElementById('page-content').innerHTML = '<div class="empty-state"><div class="empty-title">পেজটি তৈরি করা হচ্ছে...</div></div>';
+
+            closeSidebar();
+        }
+
+        // ─── DASHBOARD ───
+        function renderDashboard() {
+            var totalUsers = allUsers.length;
+            var activeUsers = allUsers.filter(u => u.status === 'active').length;
+            var newUsers = allUsers.filter(u => new Date(u.joined) > new Date(Date.now() - 7 * 86400000)).length;
+            var totalPosts = allPosts.length;
+            var totalMatches = allMatches.filter(m => m.status === 'active').length;
+            var reports = allReports.filter(r => r.status === 'pending').length;
+            var blocked = allUsers.filter(u => u.status === 'banned').length;
+
+            var recentActivity = activities.slice(0, 5);
+            var pendingVerif = allVerifications.filter(v => v.status === 'pending').length;
+
+            document.getElementById('page-content').innerHTML = `
+            <div class="stats-grid">
+              <div class="stat-card pink" onclick="showPage('users')">
+                <div class="stat-icon pink"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                <div class="stat-val">${totalUsers}</div>
+                <div class="stat-lbl">মোট ব্যবহারকারী</div>
+                <div class="mini-chart">${[4,6,5,8,7,9,6].map(h=>'<div class="mini-bar pink" style="height:'+(h/10*100)+'%"></div>').join('')}</div>
+              </div>
+              <div class="stat-card green" onclick="showPage('users')">
+                <div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                <div class="stat-val">${activeUsers}</div>
+                <div class="stat-lbl">সক্রিয় ব্যবহারকারী</div>
+                <div class="mini-chart">${[5,7,6,8,9,7,8].map(h=>'<div class="mini-bar green" style="height:'+(h/10*100)+'%"></div>').join('')}</div>
+              </div>
+              <div class="stat-card yellow">
+                <div class="stat-icon yellow"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div>
+                <div class="stat-val">${newUsers}</div>
+                <div class="stat-lbl">নতুন (৭ দিন)</div>
+                <div class="mini-chart">${[2,4,3,5,6,4,7].map(h=>'<div class="mini-bar yellow" style="height:'+(h/10*100)+'%"></div>').join('')}</div>
+              </div>
+              <div class="stat-card blue" onclick="showPage('posts')">
+                <div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg></div>
+                <div class="stat-val">${totalPosts}</div>
+                <div class="stat-lbl">মোট পোস্ট</div>
+                <div class="mini-chart">${[3,5,4,7,6,8,5].map(h=>'<div class="mini-bar blue" style="height:'+(h/10*100)+'%"></div>').join('')}</div>
+              </div>
+              <div class="stat-card red" onclick="showPage('matches')">
+                <div class="stat-icon red"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="stat-val">${totalMatches}</div>
+                <div class="stat-lbl">সক্রিয় ম্যাচ</div>
+                <div class="mini-chart">${[2,5,3,6,4,7,5].map(h=>'<div class="mini-bar red" style="height:'+(h/10*100)+'%"></div>').join('')}</div>
+              </div>
+              <div class="stat-card purple" onclick="showPage('reports')">
+                <div class="stat-icon purple"><svg viewBox="0 0 24 24"><path d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1zm1 15h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg></div>
+                <div class="stat-val">${reports}</div>
+                <div class="stat-lbl">Pending Reports</div>
+                <div class="mini-chart">${[1,3,2,4,3,5,4].map(h=>'<div class="mini-bar purple" style="height:'+(h/10*100)+'%"></div>').join('')}</div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:24px;">
+              <div class="chart-card">
+                <div class="chart-card-title">📈 সাপ্তাহিক সক্রিয়তা</div>
+                <div class="chart-bars">
+                  ${['সোম','মঙ্গল','বুধ','বৃহস্পতি','শুক্র','শনি','রবি'].map((l,i)=>{
+                    var h=[5,7,6,9,8,10,7][i]||5;
+                    return '<div class="chart-bar-wrap"><div class="chart-bar pink" style="height:'+(h/10*100)+'%"></div><div class="chart-label">'+l+'</div></div>';
+                  }).join('')}
+                </div>
+              </div>
+              <div class="chart-card">
+                <div class="chart-card-title">👤 লিঙ্গ অনুপাত</div>
+                <div style="display:flex;align-items:center;gap:16px;height:80px;padding:0 8px;">
+                  ${(()=>{
+                    var m=allUsers.filter(u=>u.gender==='Male').length;
+                    var f=allUsers.filter(u=>u.gender==='Female').length;
+                    var total=m+f||1;
+                    var mp=Math.round(m/total*100);
+                    var fp=Math.round(f/total*100);
+                    return '<div style="flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;"><div style="width:100%;background:var(--blue);border-radius:4px 4px 0 0;height:'+mp+'%;min-height:8px;transition:height .4s"></div><span style="font-size:11px;color:var(--text3);margin-top:4px">পুরুষ '+mp+'%</span></div><div style="flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;"><div style="width:100%;background:var(--pink);border-radius:4px 4px 0 0;height:'+fp+'%;min-height:8px;transition:height .4s"></div><span style="font-size:11px;color:var(--text3);margin-top:4px">নারী '+fp+'%</span></div>';
+                  })()}
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-head">
+                <div class="section-title">🔄 সাম্প্রতিক কার্যক্রম</div>
+                <div class="section-action" onclick="showPage('analytics')">সব দেখুন →</div>
+              </div>
+              <div style="background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:4px 16px;">
+                ${recentActivity.length?recentActivity.map(a=>activityItemHTML(a)).join(''):'<div class="empty-state"><div class="empty-title">কোনো কার্যক্রম নেই</div></div>'}
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-head">
+                <div class="section-title">⏳ Pending Verifications</div>
+                <div class="section-action" onclick="showPage('verification')">সব দেখুন →</div>
+              </div>
+              ${pendingVerif?verificationListHTML(allVerifications.filter(v=>v.status==='pending').slice(0,3)):'<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="empty-title">সব পরিষ্কার!</div><div class="empty-sub">কোনো pending verification নেই</div></div>'}
+            </div>
+          `;
+        }
+
+        // ─── USERS ───
+        function renderUsers() {
+            var html = `
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+              <div style="font-size:13px;color:var(--text3)">${allUsers.length} জন ব্যবহারকারী</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="submit-btn secondary" style="padding:8px 16px;width:auto;font-size:12px" onclick="toast('📋 Export CSV','info')">📥 Export</button>
+                <button class="submit-btn green" style="padding:8px 16px;width:auto;font-size:12px" onclick="openAddUserModal()">➕ নতুন ব্যবহারকারী</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th>User</th><th>Age</th><th>Gender</th><th>Email</th><th>Joined</th><th>Status</th><th>Actions</th>
+                </tr></thead>
+                <tbody>
+                  ${allUsers.map(function(u){
+                    var L=(u.name||'U')[0].toUpperCase();
+                    var ac=avaColor(u.name||'');
+                    var statusCls=u.status==='active'?'pill-active':u.status==='suspended'?'pill-suspended':u.status==='banned'?'pill-banned':'pill-inactive';
+                    return '<tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="user-avatar-sm" style="background:'+ac+'">'+L+'</div><span style="color:var(--text)">'+esc(u.name)+'</span></div></td><td>'+u.age+'</td><td>'+u.gender+'</td><td style="font-size:12px;color:var(--text3)">'+esc(u.email)+'</td><td style="font-size:12px;color:var(--text3)">'+u.joined+'</td><td><span class="status-pill '+statusCls+'">'+u.status+'</span></td><td><div class="table-actions"><button class="btn-view" onclick="toast(\'👤 Profile: '+esc(u.name)+'\',\'info\')">View</button><button class="btn-approve" onclick="toggleUserStatus(\''+u.id+'\')">${u.status==='active'?'Suspend':'Activate'}</button><button class="btn-delete" onclick="deleteUser(\''+u.id+'\')">Delete</button></div></td></tr>';
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+            document.getElementById('page-content').innerHTML = html;
+        }
+
+        function toggleUserStatus(id) {
+            var u = allUsers.find(x => x.id === id);
+            if (!u) return;
+            u.status = u.status === 'active' ? 'suspended' : 'active';
+            toast('🔄 User status updated: ' + u.status, 'info');
+            updateBadges();
+            renderUsers();
+        }
+
+        function deleteUser(id) {
+            if (!confirm('এই ব্যবহারকারীকে মুছে ফেলবেন?')) return;
+            allUsers = allUsers.filter(x => x.id !== id);
+            toast('🗑️ User deleted', 'warning');
+            updateBadges();
+            renderUsers();
+        }
+
+        function openAddUserModal() {
+            document.getElementById('modal-body').innerHTML = `
+            <div class="modal-handle"></div>
+            <div class="modal-title">➕ নতুন ব্যবহারকারী যোগ করুন</div>
+            <div class="form-row"><label class="form-label">নাম *</label><input class="form-inp" id="add-u-name" placeholder="পূর্ণ নাম"/></div>
+            <div class="form-row-2">
+              <div><label class="form-label">বয়স</label><input class="form-inp" id="add-u-age" type="number" placeholder="২৫"/></div>
+              <div><label class="form-label">জেন্ডার</label><select class="form-sel" id="add-u-gender"><option>Male</option><option>Female</option></select></div>
+            </div>
+            <div class="form-row"><label class="form-label">Email *</label><input class="form-inp" id="add-u-email" placeholder="email@example.com"/></div>
+            <button class="submit-btn" onclick="addUser()"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> যোগ করুন</button>
+          `;
+            document.getElementById('modal-overlay').classList.add('show');
+        }
+
+        function addUser() {
+            var name = document.getElementById('add-u-name').value.trim();
+            var email = document.getElementById('add-u-email').value.trim();
+            var age = parseInt(document.getElementById('add-u-age').value) || 25;
+            var gender = document.getElementById('add-u-gender').value;
+            if (!name || !email) { toast('নাম ও Email দিন', 'error'); return; }
+            allUsers.push({ id: 'u' + Date.now(), name, age, gender, email, joined: new Date().toISOString().slice(0, 10),
+                status: 'active', verified: false, city: 'Dhaka' });
+            toast('✅ User added!', 'success');
+            updateBadges();
+            closeModal();
+            renderUsers();
+        }
+
+        // ─── VERIFICATION ───
+        function renderVerification() {
+            var html = `
+            <div style="font-size:13px;color:var(--text3);margin-bottom:14px;">${allVerifications.filter(v=>v.status==='pending').length} pending, ${allVerifications.filter(v=>v.status==='approved').length} approved</div>
+            <div class="table-wrap">
+              <table><thead><tr><th>User</th><th>Type</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+                ${allVerifications.map(function(v){
+                  var u=allUsers.find(x=>x.id===v.userId);
+                  var name=u?u.name:'Unknown';
+                  var statusCls=v.status==='approved'?'pill-approved':v.status==='rejected'?'pill-rejected':'pill-pending';
+                  return '<tr><td>'+esc(name)+'</td><td>'+v.type+'</td><td>'+v.submitted+'</td><td><span class="status-pill '+statusCls+'">'+v.status+'</span></td><td><div class="table-actions">'+(v.status==='pending'?'<button class="btn-approve" onclick="verifyApprove(\''+v.id+'\')">Approve</button><button class="btn-reject" onclick="verifyReject(\''+v.id+'\')">Reject</button>':'<button class="btn-view" onclick="toast(\'Verified\',\'info\')">View</button>')+'</div></td></tr>';
+                }).join('')}
+              </tbody></table>
+            </div>
+          `;
+            document.getElementById('page-content').innerHTML = html;
+        }
+
+        function verifyApprove(id) {
+            var v = allVerifications.find(x => x.id === id);
+            if (v) { v.status = 'approved';
+                toast('✅ Verification approved', 'success');
+                updateBadges();
+                renderVerification(); }
+        }
+
+        function verifyReject(id) {
+            var v = allVerifications.find(x => x.id === id);
+            if (v) { v.status = 'rejected';
+                toast('❌ Verification rejected', 'error');
+                updateBadges();
+                renderVerification(); }
+        }
+
+        function verificationListHTML(list) {
+            if (!list.length) return '';
+            return '<div class="table-wrap"><table><thead><tr><th>User</th><th>Type</th><th>Submitted</th><th>Actions</th></tr></thead><tbody>' +
+                list.map(function(v) {
+                    var u = allUsers.find(x => x.id === v.userId);
+                    var name = u ? u.name : 'Unknown';
+                    return '<tr><td>' + esc(name) + '</td><td>' + v.type + '</td><td>' + v.submitted +
+                        '</td><td><div class="table-actions"><button class="btn-approve" onclick="verifyApprove(\'' +
+                        v.id + '\')">Approve</button><button class="btn-reject" onclick="verifyReject(\'' + v.id +
+                        '\')">Reject</button></div></td></tr>';
+                }).join('') +
+                '</tbody></table></div>';
+        }
+
+        // ─── POSTS ───
+        function renderPosts() {
+            var reported = allPosts.filter(p => p.reported);
+            var normal = allPosts.filter(p => !p.reported);
+            var html = `
+            <div class="tab-bar">
+              <button class="tab-btn active" onclick="filterPosts('all',this)">📋 সব (${allPosts.length})</button>
+              <button class="tab-btn" onclick="filterPosts('reported',this)">🚨 রিপোর্টেড (${reported.length})</button>
+              <button class="tab-btn" onclick="filterPosts('normal',this)">✅ স্বাভাবিক (${normal.length})</button>
+            </div>
+            <div id="post-list-container">
+              ${postListHTML(allPosts)}
+            </div>
+          `;
+            document.getElementById('page-content').innerHTML = html;
+        }
+
+        function filterPosts(type, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            var list = type === 'reported' ? allPosts.filter(p => p.reported) :
+                type === 'normal' ? allPosts.filter(p => !p.reported) :
+                allPosts;
+            document.getElementById('post-list-container').innerHTML = postListHTML(list);
+        }
+
+        function postListHTML(posts) {
+            if (!posts.length) return '<div class="empty-state"><div class="empty-title">কোনো পোস্ট নেই</div></div>';
+            return '<div class="table-wrap"><table><thead><tr><th>User</th><th>Content</th><th>Type</th><th>Likes</th><th>Comments</th><th>Reported</th><th>Actions</th></tr></thead><tbody>' +
+                posts.map(function(p) {
+                    var u = allUsers.find(x => x.id === p.userId);
+                    var name = u ? u.name : 'Unknown';
+                    var content = p.content.length > 40 ? p.content.slice(0, 40) + '…' : p.content;
+                    return '<tr><td>' + esc(name) + '</td><td style="color:var(--text)">' + esc(content) +
+                        '</td><td>' + p.type + '</td><td>' + p.likes + '</td><td>' + p.comments +
+                        '</td><td>' + (p.reported ? '🚨' : '✅') +
+                        '</td><td><div class="table-actions"><button class="btn-view" onclick="toast(\'' + esc(p
+                            .content) + '\',\'info\')">View</button>' +
+                        (p.reported ? '<button class="btn-approve" onclick="clearReport(\'' + p.id +
+                            '\')">Clear</button>' : '') +
+                        '<button class="btn-delete" onclick="deletePost(\'' + p.id + '\')">Delete</button></div></td></tr>';
+                }).join('') +
+                '</tbody></table></div>';
+        }
+
+        function clearReport(id) {
+            var p = allPosts.find(x => x.id === id);
+            if (p) { p.reported = false;
+                toast('✅ Report cleared', 'success');
+                updateBadges();
+                renderPosts(); }
+        }
+
+        function deletePost(id) {
+            if (!confirm('পোস্ট ডিলিট করবেন?')) return;
+            allPosts = allPosts.filter(x => x.id !== id);
+            toast('🗑️ Post deleted', 'warning');
+            updateBadges();
+            renderPosts();
+        }
+
+        // ─── CHAT ───
+        function renderChat() {
+            var html = `
+            <div style="font-size:13px;color:var(--text3);margin-bottom:14px;">${allChatReports.filter(c=>c.status==='pending').length} pending reports</div>
+            <div class="table-wrap">
+              <table><thead><tr><th>From</th><th>To</th><th>Type</th><th>Content</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+                ${allChatReports.map(function(c){
+                  var from=allUsers.find(x=>x.id===c.from);
+                  var to=allUsers.find(x=>x.id===c.to);
+                  var fname=from?from.name:'Unknown';
+                  var tname=to?to.name:'Unknown';
+                  var statusCls=c.status==='approved'?'pill-approved':c.status==='rejected'?'pill-rejected':'pill-pending';
+                  return '<tr><td>'+esc(fname)+'</td><td>'+esc(tname)+'</td><td>'+c.type+'</td><td style="color:var(--text);font-size:12px;">'+esc(c.content)+'</td><td><span class="status-pill '+statusCls+'">'+c.status+'</span></td><td><div class="table-actions">'+(c.status==='pending'?'<button class="btn-approve" onclick="resolveChat(\''+c.id+'\',\'approved\')">Approve</button><button class="btn-reject" onclick="resolveChat(\''+c.id+'\',\'rejected\')">Reject</button>':'<button class="btn-view" onclick="toast(\'Resolved\',\'info\')">View</button>')+'<button class="btn-delete" onclick="deleteChatReport(\''+c.id+'\')">Delete</button></div></td></tr>';
+                }).join('')}
+              </tbody></table>
+            </div>
+          `;
+            document.getElementById('page-content').innerHTML = html;
+        }
+
+        function resolveChat(id, status) {
+            var c = allChatReports.find(x => x.id === id);
+            if (c) { c.status = status;
+                toast('✅ Chat report ' + status, 'success');
+                updateBadges();
+                renderChat(); }
+        }
+
+        function deleteChatReport(id) {
+            allChatReports = allChatReports.filter(x => x.id !== id);
+            toast('🗑️ Deleted', 'warning');
+            updateBadges();
+            renderChat();
+        }
+
+        // ─── REPORTS ───
+        function renderReports() {
+            var html = `
+            <div style="font-size:13px;color:var(--text3);margin-bottom:14px;">${allReports.filter(r=>r.status==='pending').length} pending</div>
+            <div class="table-wrap">
+              <table><thead><tr><th>Reporter</th><th>Reported</th><th>Type</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+                ${allReports.map(function(r){
+                  var rep=allUsers.find(x=>x.id===r.reporterId);
+                  var repd=allUsers.find(x=>x.id===r.reportedId);
+                  var rname=rep?rep.name:'Unknown';
+                  var dname=repd?repd.name:'Unknown';
+                  var statusCls=r.status==='approved'?'pill-approved':r.status==='rejected'?'pill-rejected':'pill-pending';
+                  return '<tr><td>'+esc(rname)+'</td><td>'+esc(dname)+'</td><td>'+r.type+'</td><td style="font-size:12px;color:var(--text2)">'+esc(r.reason)+'</td><td><span class="status-pill '+statusCls+'">'+r.status+'</span></td><td><div class="table-actions">'+(r.status==='pending'?'<button class="btn-approve" onclick="resolveReport(\''+r.id+'\',\'approved\')">Approve</button><button class="btn-reject" onclick="resolveReport(\''+r.id+'\',\'rejected\')">Reject</button>':'<button class="btn-view" onclick="toast(\'Resolved\',\'info\')">View</button>')+'<button class="btn-delete" onclick="deleteReport(\''+r.id+'\')">Delete</button></div></td></tr>';
+                }).join('')}
+              </tbody></table>
+            </div>
+          `;
+            document.getElementById('page-content').innerHTML = html;
+        }
+
+        function resolveReport(id, status) {
+            var r = allReports.find(x => x.id === id);
+            if (r) { r.status = status;
+                toast('✅ Report ' + status, 'success');
+                updateBadges();
+                renderReports(); }
+        }
+
+        function deleteReport(id) {
+            allReports = allReports.filter(x => x.id !== id);
+            toast('🗑️ Deleted', 'warning');
+            updateBadges();
+            renderReports();
+        }
+
+        // ─── MODERATION ───
+        function renderModeration() {
+            var html = `
+            <div style="font-size:13px;color:var(--text3);margin-bottom:14px;">${allModQueue.filter(m=>m.status==='pending').length} pending AI scans</div>
+            <div class="table-wrap">
+              <table><thead><tr><th>Type</th><th>Ref</th><th>Reason</th><th>Detected</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+                ${allModQueue.map(function(m){
+                  var statusCls=m.status==='approved'?'pill-approved':m.status==='rejected'?'pill-rejected':'pill-pending';
+                  return '<tr><td>'+m.type+'</td><td style="color:var(--text3);font-size:12px">'+esc(m.refId)+'</td><td style="color:var(--text2)">'+esc(m.reason)+'</td><td>'+esc(m.detected)+'</td><td><span class="status-pill '+statusCls+'">'+m.status+'</span></td><td><div class="table-actions">'+(m.status==='pending'?'<button class="btn-approve" onclick="modApprove(\''+m.id+'\')">Approve</button><button class="btn-reject" onclick="modReject(\''+m.id+'\')">Reject</button>':'<button class="btn-view" onclick="toast(\'Done\',\'info\')">View</button>')+'</div></td></tr>';
+                }).join('')}
+              </tbody></table>
+            </div>
+          `;
+            document.getElementById('page-content').innerHTML = html;
+        }
+
+        function modApprove(id) {
+            var m = allModQueue.find(x => x.id === id);
+            if (m) { m.status = 'approved';
+                toast('✅ AI scan approved', 'success');
+                updateBadges();
+                renderModeration(); }
+        }
+
+        function modReject(id) {
+            var m = allModQueue.find(x => x.id === id);
+            if (m) { m.status = 'rejected';
+                toast('❌ AI scan rejected', 'error');
+                updateBadges();
+                renderModeration(); }
+        }
+
+        // ─── MATCHES ───
+        function renderMatches() {
+            var active = allMatches.filter(m => m.status === 'active');
+            var html = `
+            <div style="font-size:13px;color:var(--text3);margin-bottom:14px;">${active.length} active matches</div>
+            <div class="table-wrap">
+              <table><thead><tr><th>User 1</th><th>User 2</th><th>Matched</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+                ${allMatches.map(function(m){
+                  var u1=allUsers.find(x=>x.id===m.user1);
+                  var u2=allUsers.find(x=>x.id===m.user2);
+                  var n1=u1?u1.name:'Unknown';
+                  var n2=u2?u2.name:'Unknown';
+                  var statusCls=m.status==='active'?'pill-active':'pill-inactive';
+                  return '<tr><td>'+esc(n1)+'</td><td>'+esc(n2)+'</td><td>'+m.matchedAt+'</td><td><span class="status-pill '+statusCls+'">'+m.status+'</span></td><td><div class="table-actions">'+(m.status==='active'?'<button class="btn-reject" onclick="removeMatch(\''+m.id+'\')">Remove</button>':'<button class="btn-approve" onclick="restoreMatch(\''+m.id+'\')">Restore</button>')+'</div></td></tr>';
+                }).join('')}
+              </tbody></table>
+            </div>
+          `;
+            document.getElementById('page-content').innerHTML = html;
+        }
+
+        function removeMatch(id) {
+            var m = allMatches.find(x => x.id === id);
+            if (m) { m.status = 'removed';
+                toast('🚫 Match removed', 'warning');
+                updateBadges();
+                renderMatches(); }
+        }
+
+        function restoreMatch(id) {
+            var m = allMatches.find(x => x.id === id);
+            if (m) { m.status = 'active';
+                toast('✅ Match restored', 'success');
+                updateBadges();
+                renderMatches(); }
+        }
+
+        // ─── NOTIFICATIONS ───
+        function renderNotifications() {
+            document.getElementById('page-content').innerHTML = `
+            <div style="background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:20px;max-width:520px;">
+              <div class="modal-title" style="font-size:16px;margin-bottom:12px;">📨 নোটিফিকেশন পাঠান</div>
+              <div class="form-row"><label class="form-label">প্রাপক</label><select class="form-sel" id="notif-audience"><option value="all">সব ব্যবহারকারী</option><option value="verified">Verified Users</option><option value="new">নতুন ব্যবহারকারী</option><option value="specific">নির্দিষ্ট ইউজার</option></select></div>
+              <div class="form-row"><label class="form-label">বিষয়</label><input class="form-inp" id="notif-title" placeholder="নোটিফিকেশন শিরোনাম"/></div>
+              <div class="form-row"><label class="form-label">বার্তা</label><textarea class="form-ta" id="notif-body" rows="3" placeholder="আপনার বার্তা লিখুন…"></textarea></div>
+              <div class="form-row"><label class="form-label">ধরণ</label><select class="form-sel" id="notif-type"><option>Push Notification</option><option>Email Notification</option><option>In-App Notification</option></select></div>
+              <button class="submit-btn" onclick="sendNotification()"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg> নোটিফিকেশন পাঠান</button>
+            </div>
+          `;
+        }
+
+        function sendNotification() {
+            var title = document.getElementById('notif-title').value.trim();
+            var body = document.getElementById('notif-body').value.trim();
+            if (!title || !body) { toast('বিষয় ও বার্তা দিন', 'error'); return; }
+            toast('📨 নোটিফিকেশন পাঠানো হয়েছে! (' + title + ')', 'success');
+            activities.unshift({ type: 'notif', text: 'নোটিফিকেশন পাঠানো: "' + title + '"', at: new Date()
+                    .toISOString() });
+        }
+
+        // ─── ADS ───
+        function renderAds() {
+            document.getElementById('page-content').innerHTML = `
+            <div style="background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:20px;max-width:520px;margin-bottom:16px;">
+              <div class="modal-title" style="font-size:16px;margin-bottom:12px;">📢 নতুন বিজ্ঞাপন তৈরি করুন</div>
+              <div class="form-row"><label class="form-label">শিরোনাম</label><input class="form-inp" id="ad-title" placeholder="বিজ্ঞাপনের শিরোনাম"/></div>
+              <div class="form-row"><label class="form-label">লিংক</label><input class="form-inp" id="ad-link" placeholder="https://example.com"/></div>
+              <div class="form-row"><label class="form-label">প্লেসমেন্ট</label><select class="form-sel" id="ad-placement"><option>Home Feed</option><option>Profile Page</option><option>Search Results</option></select></div>
+              <button class="submit-btn green" onclick="createAd()"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> বিজ্ঞাপন তৈরি করুন</button>
+            </div>
+            <div style="background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;">
+              <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px;">সক্রিয় বিজ্ঞাপন</div>
+              <div style="color:var(--text3);font-size:13px;">🎯 "LoveConnect Premium" — Home Feed (সক্রিয়)</div>
+              <div style="color:var(--text3);font-size:13px;margin-top:4px;">🎯 "Find Your Match" — Profile Page (সক্রিয়)</div>
+            </div>
+          `;
+        }
+
+        function createAd() {
+            var title = document.getElementById('ad-title').value.trim();
+            if (!title) { toast('শিরোনাম দিন', 'error'); return; }
+            toast('📢 বিজ্ঞাপন তৈরি হয়েছে: "' + title + '"', 'success');
+        }
+
+        // ─── SUBSCRIPTIONS ───
+        function renderSubscriptions() {
+            var html = `
+            <div style="font-size:13px;color:var(--text3);margin-bottom:14px;">${subscriptions.filter(s=>s.status==='active').length} active subscriptions</div>
+            <div class="table-wrap">
+              <table><thead><tr><th>User</th><th>Plan</th><th>Start</th><th>End</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+                ${subscriptions.map(function(s){
+                  var u=allUsers.find(x=>x.id===s.userId);
+                  var name=u?u.name:'Unknown';
+                  var statusCls=s.status==='active'?'pill-active':s.status==='expired'?'pill-inactive':'pill-suspended';
+                  return '<tr><td>'+esc(name)+'</td><td>'+s.plan+'</td><td>'+s.start+'</td><td>'+s.end+'</td><td><span class="status-pill '+statusCls+'">'+s.status+'</span></td><td><div class="table-actions"><button class="btn-view" onclick="toast(\'Subscription details\',\'info\')">View</button><button class="btn-delete" onclick="deleteSubscription(\''+s.id+'\')">Delete</button></div></td></tr>';
+                }).join('')}
+              </tbody></table>
+            </div>
+          `;
+            document.getElementById('page-content').innerHTML = html;
+        }
+
+        function deleteSubscription(id) {
+            subscriptions = subscriptions.filter(x => x.id !== id);
+            toast('🗑️ Subscription deleted', 'warning');
+            renderSubscriptions();
+        }
+
+        // ─── PAYMENTS ───
+        function renderPayments() {
+            var total = allTransactions.reduce((s, t) => s + t.amount, 0);
+            var html = `
+            <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px;">
+              <div style="background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:14px 20px;flex:1;min-width:120px;">
+                <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;">মোট আয়</div>
+                <div style="font-size:24px;font-weight:800;color:var(--text);font-family:'Space Mono',monospace;">৳${total}</div>
+              </div>
+              <div style="background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:14px 20px;flex:1;min-width:120px;">
+                <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;">লেনদেন</div>
+                <div style="font-size:24px;font-weight:800;color:var(--text);font-family:'Space Mono',monospace;">${allTransactions.length}</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table><thead><tr><th>User</th><th>Amount</th><th>Method</th><th>Plan</th><th>Date</th><th>Actions</th></tr></thead><tbody>
+                ${allTransactions.map(function(t){
+                  var u=allUsers.find(x=>x.id===t.userId);
+                  var name=u?u.name:'Unknown';
+                  return '<tr><td>'+esc(name)+'</td><td style="font-weight:600;color:var(--green)">৳'+t.amount+'</td><td>'+t.method+'</td><td>'+t.plan+'</td><td style="color:var(--text3);font-size:12px;">'+t.date+'</td><td><div class="table-actions"><button class="btn-view" onclick="toast(\'Transaction details\',\'info\')">View</button></div></td></tr>';
+                }).join('')}
+              </tbody></table>
+            </div>
+          `;
+            document.getElementById('page-content').innerHTML = html;
+        }
+
+        // ─── ANALYTICS ───
+        function renderAnalytics() {
+            var active = allUsers.filter(u => u.status === 'active').length;
+            var retention = Math.round(active / allUsers.length * 100) || 0;
+            var matchRate = allUsers.length ? Math.round(allMatches.filter(m => m.status === 'active').length / allUsers
+                .length * 100) : 0;
+            var revenue = allTransactions.reduce((s, t) => s + t.amount, 0);
+
+            document.getElementById('page-content').innerHTML = `
+            <div class="stats-grid">
+              <div class="stat-card blue"><div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4z"/></svg></div><div class="stat-val">${active}</div><div class="stat-lbl">সক্রিয় ব্যবহারকারী</div></div>
+              <div class="stat-card green"><div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="stat-val">${retention}%</div><div class="stat-lbl">Retention Rate</div></div>
+              <div class="stat-card pink"><div class="stat-icon pink"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><div class="stat-val">${matchRate}%</div><div class="stat-lbl">Match Success</div></div>
+              <div class="stat-card yellow"><div class="stat-icon yellow"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></div><div class="stat-val">৳${revenue}</div><div class="stat-lbl">মোট আয়</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+              <div class="chart-card"><div class="chart-card-title">📊 দৈনিক আয়</div><div class="chart-bars">${[3,5,4,7,6,8,5].map(h=>'<div class="chart-bar-wrap"><div class="chart-bar green" style="height:'+(h/10*100)+'%"></div><div class="chart-label">দিন '+(h)+'</div></div>').join('')}</div></div>
+              <div class="chart-card"><div class="chart-card-title">📈 মাসিক সাবস্ক্রিপশন</div><div class="chart-bars">${[4,6,5,8,7,9,6].map(h=>'<div class="chart-bar-wrap"><div class="chart-bar pink" style="height:'+(h/10*100)+'%"></div><div class="chart-label">মাস '+(h)+'</div></div>').join('')}</div></div>
+            </div>
+          `;
+        }
+
+        // ─── SECURITY ───
+        function renderSecurity() {
+            document.getElementById('page-content').innerHTML = `
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+              <div style="background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;"><div style="font-size:12px;color:var(--text3);">ব্যর্থ লগইন প্রচেষ্টা</div><div style="font-size:22px;font-weight:700;color:var(--text);font-family:'Space Mono',monospace;">3</div><div style="font-size:11px;color:var(--text3);">গত ২৪ ঘণ্টায়</div></div>
+              <div style="background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;"><div style="font-size:12px;color:var(--text3);">সন্দেহজনক কার্যক্রম</div><div style="font-size:22px;font-weight:700;color:var(--text);font-family:'Space Mono',monospace;">1</div><div style="font-size:11px;color:var(--text3);">IP: 192.168.1.45</div></div>
+            </div>
+            <div class="settings-section">
+              <div class="settings-item" onclick="toast('🔒 Account locked','warning')"><div class="settings-item-icon" style="background:rgba(255,59,59,.12);color:var(--red)"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div><div class="settings-item-text"><div class="settings-item-title">🔒 Lock Account</div><div class="settings-item-sub">নির্দিষ্ট ইউজার অ্যাকাউন্ট লক করুন</div></div><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--text3)"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></div>
+              <div class="settings-item" onclick="toast('🚪 All sessions reset','info')"><div class="settings-item-icon" style="background:rgba(59,130,246,.12);color:var(--blue)"><svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.59-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/></svg></div><div class="settings-item-text"><div class="settings-item-title">🚪 Force Logout</div><div class="settings-item-sub">সব ডিভাইস থেকে লগআউট করুন</div></div><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--text3)"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></div>
+              <div class="settings-item" onclick="toast('🔑 Sessions reset','success')"><div class="settings-item-icon" style="background:rgba(168,85,247,.12);color:var(--purple)"><svg viewBox="0 0 24 24"><path d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1zm1 15h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg></div><div class="settings-item-text"><div class="settings-item-title">🔄 Reset Sessions</div><div class="settings-item-sub">সব সক্রিয় সেশন রিসেট করুন</div></div><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--text3)"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></div>
+            </div>
+          `;
+        }
+
+        // ─── SUPPORT ───
+        function renderSupport() {
+            var html = `
+            <div style="font-size:13px;color:var(--text3);margin-bottom:14px;">${allTickets.filter(t=>t.status==='open'||t.status==='in-progress').length} active tickets</div>
+            <div class="table-wrap">
+              <table><thead><tr><th>User</th><th>Category</th><th>Subject</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+                ${allTickets.map(function(t){
+                  var u=allUsers.find(x=>x.id===t.userId);
+                  var name=u?u.name:'Unknown';
+                  var statusCls=t.status==='open'?'pill-pending':t.status==='in-progress'?'pill-yellow':t.status==='closed'?'pill-approved':'pill-inactive';
+                  return '<tr><td>'+esc(name)+'</td><td>'+t.category+'</td><td style="color:var(--text)">'+esc(t.subject)+'</td><td><span class="status-pill '+statusCls+'">'+t.status+'</span></td><td><div class="table-actions"><button class="btn-view" onclick="toast(\'Ticket: '+esc(t.subject)+'\',\'info\')">View</button>'+(t.status!=='closed'?'<button class="btn-approve" onclick="closeTicket(\''+t.id+'\')">Close</button>':'')+'</div></td></tr>';
+                }).join('')}
+              </tbody></table>
+            </div>
+          `;
+            document.getElementById('page-content').innerHTML = html;
+        }
+
+        function closeTicket(id) {
+            var t = allTickets.find(x => x.id === id);
+            if (t) { t.status = 'closed';
+                toast('✅ Ticket closed', 'success');
+                updateBadges();
+                renderSupport(); }
+        }
+
+        // ─── EMAIL ───
+        function renderEmail() {
+            var templates = ['Welcome Email', 'Verification Email', 'Password Reset', 'Subscription Reminder'];
+            document.getElementById('page-content').innerHTML = `
+            <div style="font-size:13px;color:var(--text3);margin-bottom:14px;">${templates.length} টি টেমপ্লেট</div>
+            <div class="settings-section">
+              ${templates.map(function(t){
+                return '<div class="settings-item" onclick="toast(\'📧 '+t+' opened\',\'info\')"><div class="settings-item-icon" style="background:rgba(59,130,246,.12);color:var(--blue)"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div><div class="settings-item-text"><div class="settings-item-title">'+t+'</div><div class="settings-item-sub">Edit template</div></div><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--text3)"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></div>';
+              }).join('')}
+            </div>
+          `;
+        }
+
+        // ─── DATABASE ───
+        function renderDatabase() {
+            var collections = ['Users', 'Posts', 'Messages', 'Matches', 'Reports', 'Verifications', 'Subscriptions',
+                'Payments', 'Tickets'
+            ];
+            document.getElementById('page-content').innerHTML = `
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+              <button class="submit-btn green" style="padding:10px 20px;width:auto;font-size:13px;" onclick="toast('💾 Backup started...','info')">💾 Backup Database</button>
+              <button class="submit-btn secondary" style="padding:10px 20px;width:auto;font-size:13px;" onclick="toast('⏳ Restore from backup...','info')">⏳ Restore Database</button>
+              <button class="submit-btn secondary" style="padding:10px 20px;width:auto;font-size:13px;" onclick="toast('📥 Export data...','info')">📥 Export All</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;">
+              ${collections.map(function(c){
+                var count = 0;
+                if(c==='Users') count=allUsers.length;
+                else if(c==='Posts') count=allPosts.length;
+                else if(c==='Matches') count=allMatches.length;
+                else if(c==='Reports') count=allReports.length;
+                else if(c==='Verifications') count=allVerifications.length;
+                else if(c==='Subscriptions') count=subscriptions.length;
+                else if(c==='Payments') count=allTransactions.length;
+                else if(c==='Tickets') count=allTickets.length;
+                else count=Math.floor(Math.random()*20)+5;
+                return '<div style="background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;text-align:center;"><div style="font-size:13px;font-weight:600;color:var(--text2)">'+c+'</div><div style="font-size:22px;font-weight:800;color:var(--text);font-family:\'Space Mono\',monospace;">'+count+'</div></div>';
+              }).join('')}
+            </div>
+          `;
+        }
+
+        // ─── ROLES ───
+        function renderRoles() {
+            var roles = [
+                { name: 'Super Admin', users: '1', permissions: 'সব' },
+                { name: 'Admin', users: '2', permissions: 'User, Content, Payments' },
+                { name: 'Moderator', users: '3', permissions: 'Content, Reports' },
+                { name: 'Support Agent', users: '2', permissions: 'Tickets, Users' },
+            ];
+            document.getElementById('page-content').innerHTML = `
+            <div class="table-wrap">
+              <table><thead><tr><th>Role</th><th>Users</th><th>Permissions</th><th>Actions</th></tr></thead><tbody>
+                ${roles.map(function(r){
+                  return '<tr><td style="font-weight:600;color:var(--text)">'+r.name+'</td><td>'+r.users+'</td><td style="color:var(--text2)">'+r.permissions+'</td><td><div class="table-actions"><button class="btn-view" onclick="toast(\'Edit role: '+r.name+'\',\'info\')">Edit</button></div></td></tr>';
+                }).join('')}
+              </tbody></table>
+            </div>
+          `;
+        }
+
+        // ─── SETTINGS ───
+        function renderSettings() {
+            document.getElementById('page-content').innerHTML = `
+            <div class="settings-section">
+              <div class="settings-item" onclick="toggleSetting('site-name-t')"><div class="settings-item-icon" style="background:rgba(236,72,153,.12);color:var(--pink)"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg></div><div class="settings-item-text"><div class="settings-item-title">🌐 Site Name</div><div class="settings-item-sub">LoveConnect</div></div><div class="toggle on" id="site-name-t"></div></div>
+              <div class="settings-item" onclick="toggleSetting('theme-t')"><div class="settings-item-icon" style="background:rgba(59,130,246,.12);color:var(--blue)"><svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9z"/></svg></div><div class="settings-item-text"><div class="settings-item-title">🎨 Dark Theme</div><div class="settings-item-sub">Admin panel theme</div></div><div class="toggle on" id="theme-t"></div></div>
+              <div class="settings-item" onclick="toggleSetting('maintenance-t')"><div class="settings-item-icon" style="background:rgba(245,158,11,.12);color:var(--yellow)"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12s4.48 10 10 10 10-4.48 10-10z"/></svg></div><div class="settings-item-text"><div class="settings-item-title">🔧 Maintenance Mode</div><div class="settings-item-sub">সাইট অফলাইন করুন</div></div><div class="toggle" id="maintenance-t"></div></div>
+              <div class="settings-item" onclick="toast('🔑 API Keys updated','success')"><div class="settings-item-icon" style="background:rgba(168,85,247,.12);color:var(--purple)"><svg viewBox="0 0 24 24"><path d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1z"/></svg></div><div class="settings-item-text"><div class="settings-item-title">🔑 Firebase Settings</div><div class="settings-item-sub">API Keys, Storage Rules</div></div><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--text3)"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></div>
+            </div>
+          `;
+        }
+
+        function toggleSetting(id) {
+            document.getElementById(id).classList.toggle('on');
+            toast('⚙️ Setting updated', 'info');
+        }
+
+        // ─── HELPERS ───
+        function activityItemHTML(a) {
+            var typeMap = {
+                login: { cls: 'green', icon: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>' },
+                user: { cls: 'blue', icon: '<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>' },
+                post: { cls: 'purple', icon: '<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>' },
+                match: { cls: 'pink', icon: '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>' },
+                report: { cls: 'red', icon: '<path d="M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1zm1 15h-2v-2h2v2zm0-4h-2V7h2v5z"/>' },
+                notif: { cls: 'yellow', icon: '<path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>' }
+            };
+            var t = typeMap[a.type] || typeMap['user'];
+            return '<div class="activity-item"><div class="activity-dot ' + t.cls + '"><svg viewBox="0 0 24 24">' + t.icon +
+                '</svg></div><div class="activity-info"><div class="activity-text">' + esc(a.text) +
+                '</div><div class="activity-time">' + ago(a.at) + '</div></div></div>';
+        }
+
+        function ago(d) {
+            if (!d) return 'এখনই';
+            var s = Math.floor((Date.now() - new Date(d)) / 1000);
+            if (s < 60) return 'এইমাত্র';
+            if (s < 3600) return Math.floor(s / 60) + 'm আগে';
+            if (s < 86400) return Math.floor(s / 3600) + 'h আগে';
+            if (s < 604800) return Math.floor(s / 86400) + 'd আগে';
+            return Math.floor(s / 604800) + 'w আগে';
+        }
+
+        function esc(s) {
+            if (!s) return '';
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(
+                /'/g, '&#39;');
+        }
+
+        function toast(msg, type) {
+            var w = document.getElementById('toast-wrap');
+            var el = document.createElement('div');
+            el.className = 'toast' + (type ? ' ' + type : '');
+            var icons = {
+                success: '<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>',
+                error: '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>',
+                warning: '<svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>',
+                info: '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>'
+            };
+            el.innerHTML = (icons[type] || icons['info']) + (typeof msg === 'string' ? msg : JSON.stringify(msg));
+            w.appendChild(el);
+            setTimeout(function() {
+                el.classList.add('out');
+                setTimeout(function() { el.remove(); }, 300);
+            }, 3000);
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebar-overlay').classList.toggle('show');
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebar-overlay').classList.remove('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.remove('show');
+        }
+
+        function toggleTheme() {
+            document.documentElement.toggleAttribute('data-light');
+            if (document.documentElement.hasAttribute('data-light')) {
+                document.querySelector(':root').style.setProperty('--bg0', '#f5f5fa');
+                document.querySelector(':root').style.setProperty('--bg1', '#ededf5');
+                document.querySelector(':root').style.setProperty('--bg2', '#e0e0eb');
+                document.querySelector(':root').style.setProperty('--bg3', '#d0d0dd');
+                document.querySelector(':root').style.setProperty('--bg4', '#c0c0cf');
+                document.querySelector(':root').style.setProperty('--text', '#1a1a2e');
+                document.querySelector(':root').style.setProperty('--text2', '#3a3a52');
+                document.querySelector(':root').style.setProperty('--text3', '#6a6a82');
+                document.querySelector(':root').style.setProperty('--border', 'rgba(0,0,0,.08)');
+                document.querySelector(':root').style.setProperty('--border2', 'rgba(0,0,0,.15)');
+            } else {
+                document.querySelector(':root').style.setProperty('--bg0', '#0a0a0f');
+                document.querySelector(':root').style.setProperty('--bg1', '#111118');
+                document.querySelector(':root').style.setProperty('--bg2', '#1a1a24');
+                document.querySelector(':root').style.setProperty('--bg3', '#22222f');
+                document.querySelector(':root').style.setProperty('--bg4', '#2a2a3a');
+                document.querySelector(':root').style.setProperty('--text', '#f0f0ff');
+                document.querySelector(':root').style.setProperty('--text2', '#9090aa');
+                document.querySelector(':root').style.setProperty('--text3', '#5a5a72');
+                document.querySelector(':root').style.setProperty('--border', 'rgba(255,255,255,.07)');
+                document.querySelector(':root').style.setProperty('--border2', 'rgba(255,255,255,.12)');
+            }
+            toast('🎨 Theme toggled', 'info');
+        }
+
+        function refreshAll() {
+            toast('🔄 Refreshing data…', 'info');
+            updateBadges();
+            showPage(pageNow);
+        }
+
+        function globalSearch(q) {
+            if (!q.trim() || q.length < 2) return;
+            var results = allUsers.filter(u => u.name.toLowerCase().indexOf(q.toLowerCase()) > -1 || u.email.toLowerCase()
+                .indexOf(q.toLowerCase()) > -1);
+            results = results.concat(allPosts.filter(p => p.content.toLowerCase().indexOf(q.toLowerCase()) > -1));
+            if (results.length) toast('🔍 ' + results.length + ' result পাওয়া গেছে', 'info');
+            else toast('🔍 কোনো result পাওয়া যায়নি', 'warning');
+        }
+
+        function openAppLink() {
+            window.open('https://loveconnect.web.app', '_blank');
+        }
+
+        // ─── INIT ───
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show login by default
+            document.getElementById('login-overlay').classList.remove('hidden');
+            // Enter key for login
+            document.getElementById('login-pass').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') doLogin();
+            });
+            document.getElementById('login-email').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') document.getElementById('login-pass').focus();
+            });
+            // Load sample data after login
+        });
+
+        // Auto-login for demo (click on demo text)
+        document.querySelector('.login-box .submit-btn')?.addEventListener('click', doLogin);
+
+        // Override escape for modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        console.log('❤️ LoveConnect Admin Panel loaded');
+        console.log('📦 Users:', allUsers.length, 'Posts:', allPosts.length, 'Matches:', allMatches.length);
+    </script>
+</body>
+</html>
